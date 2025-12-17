@@ -2,7 +2,7 @@
 ![20251111_161550](https://github.com/user-attachments/assets/fdf92f56-0d1a-48df-bfab-a62d946479e1)
 
 # Light Pendulum
-![מוצג](https://github.com/user-attachments/assets/050561d9-a823-429f-8420-1e3bcab0e4f5)
+<img src="https://github.com/user-attachments/assets/050561d9-a823-429f-8420-1e3bcab0e4f5" alt="מוצג" style="width:50%; height:auto;">
 ציוד
 •	סמן לייזר
 •	ספק 5V
