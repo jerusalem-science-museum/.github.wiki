@@ -35,7 +35,7 @@ sudo smbpasswd -a $USER
 
 1. Download and install latest [balenaEtcher](https://www.balena.io/etcher/):
 
-2. Download latest [raspbian_desktop](https://downloads.raspberrypi.org/raspbian_latest) image:
+2. Download latest [raspbian_desktop](https://www.raspberrypi.com/software/operating-systems/) image:
 
 3. Flash the raspbian_desktop image into the SD-card using balenaEtcher.
 
