@@ -2,6 +2,18 @@
 
 This script turns a fresh Linux Mint computer into a museum kiosk. It installs the software you'll need, sets up remote access (so you can control the computer from your desk), and configures the machine so it never sleeps or shows distracting popups.
 
+## TL;DR
+
+1. [Download kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/master/kiosk-base-setup.sh) (right-click → "Save Link As")
+2. Open a terminal, navigate to where you saved it, and run:
+   ```bash
+   chmod +x kiosk-base-setup.sh && ./kiosk-base-setup.sh
+   ```
+3. Enter the AnyDesk password when prompted, write down the AnyDesk ID at the end
+4. Clone your exhibit repo, run its `setup.sh`, then `sudo reboot`
+
+Read the rest of this page if you need more detail on any step.
+
 ## Before You Start
 
 - **Linux Mint Cinnamon** must already be installed on the computer. If it isn't, follow the [[Installing Mint]] guide first.
@@ -17,13 +29,13 @@ Right-click anywhere on the desktop and select **"Open Terminal Here"**. You can
 
 ### Step 2: Download the Script
 
-In the terminal, paste this command and press Enter:
+**Option A:** Click this link to download the file directly: [kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/master/kiosk-base-setup.sh) (right-click → "Save Link As", save it somewhere you can find like the Desktop)
+
+**Option B:** Or download it from the terminal:
 
 ```bash
 wget https://raw.githubusercontent.com/jerusalem-science-museum/.github/master/kiosk-base-setup.sh
 ```
-
-This downloads the setup script to the current folder.
 
 ### Step 3: Run the Script
 
