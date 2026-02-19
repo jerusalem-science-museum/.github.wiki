@@ -4,7 +4,7 @@ This script turns a fresh Linux Mint computer into a museum kiosk. It installs t
 
 ## TL;DR
 
-1. [Download kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/master/kiosk-base-setup.sh) (right-click → "Save Link As")
+1. [Download kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/refs/heads/main/scripts/kiosk-base-setup.sh) (right-click → "Save Link As")
 2. Open a terminal, navigate to where you saved it, and run:
    ```bash
    chmod +x kiosk-base-setup.sh && ./kiosk-base-setup.sh
@@ -29,12 +29,12 @@ Right-click anywhere on the desktop and select **"Open Terminal Here"**. You can
 
 ### Step 2: Download the Script
 
-**Option A:** Click this link to download the file directly: [kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/master/kiosk-base-setup.sh) (right-click → "Save Link As", save it somewhere you can find like the Desktop)
+**Option A:** Click this link to download the file directly: [kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/refs/heads/main/scripts/kiosk-base-setup.sh) (right-click → "Save Link As", save it somewhere you can find like the Desktop)
 
 **Option B:** Or download it from the terminal:
 
 ```bash
-wget https://raw.githubusercontent.com/jerusalem-science-museum/.github/master/kiosk-base-setup.sh
+wget https://raw.githubusercontent.com/jerusalem-science-museum/.github/refs/heads/main/scripts/kiosk-base-setup.sh
 ```
 
 ### Step 3: Run the Script
