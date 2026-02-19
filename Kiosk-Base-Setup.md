@@ -132,8 +132,6 @@ The script will print a summary of everything it did. Now:
    ```
    The reboot applies the dialout group change and all autostart settings.
 
-For exhibit-specific setup details, see [[Various Individual Exhibits]].
-
 ## Troubleshooting
 
 **"Permission denied" when running the script**
