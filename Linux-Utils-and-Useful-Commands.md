@@ -1,9 +1,30 @@
+> **Note:** For initial kiosk setup, use the [[Kiosk Base Setup]] script instead. The commands below are for maintenance and troubleshooting after a kiosk is already set up.
+
+# Linux Mint
+
+## Install AnyDesk
+
+The [[Kiosk Base Setup]] script handles AnyDesk installation automatically. If you need to install it manually (e.g. on a machine that didn't go through the base setup):
+
+```
+wget -O /tmp/anydesk.deb https://download.anydesk.com/linux/anydesk_7.1.4-1_amd64.deb && sudo apt install -y /tmp/anydesk.deb
+```
+
+> If this download link stops working (AnyDesk sometimes deprecates old URLs), go to [https://anydesk.com/en/downloads/linux](https://anydesk.com/en/downloads/linux) and download the `.deb` file for **Ubuntu/Debian (64-bit)**.
+
+#### Note
+Before a session is closed — touch the mouse on the remote machine (otherwise sometimes it gets stuck).
+
+For more on remote access, see [[Networking and Remote Access]].
+
 # Ubuntu
 
 ## Install AnyDesk
-```curl -o /tmp/anydesk.deb https://download.anydesk.com/linux/anydesk_5.1.2-1_amd64.deb && sudo dpkg -i /tmp/anydesk.deb```
+```
+wget -O /tmp/anydesk.deb https://download.anydesk.com/linux/anydesk_7.1.4-1_amd64.deb && sudo apt install -y /tmp/anydesk.deb
+```
 #### Note
-Before a session is closed- touch the mouse on the remote machine (otherwise sometimes it gets stuck).
+Before a session is closed — touch the mouse on the remote machine (otherwise sometimes it gets stuck).
 
 ## Install Common Packages
 ```sudo apt install -y gnome-tweak-tool openssh-server samba```
@@ -33,18 +54,18 @@ sudo smbpasswd -a $USER
 
 ## Flash Raspbian SD-card
 
-1. Download and install latest [balenaEtcher](https://www.balena.io/etcher/):
+1. Download and install latest [balenaEtcher](https://www.balena.io/etcher/) (also used for [[Installing Mint]]):
 
 2. Download latest [raspbian_desktop](https://www.raspberrypi.com/software/operating-systems/) image:
 
 3. Flash the raspbian_desktop image into the SD-card using balenaEtcher.
 
-4. Before removing the SD-card, creat an empty file named "ssh" in its /boot partition.
+4. Before removing the SD-card, create an empty file named "ssh" in its /boot partition.
 	 You can copy the file from this folder as well.
 
 5. Eject the card and insert it into Raspberry-Pi with a connected screen and power it up.
 
-6. Remotly connect to the Raspberry-Pi shell via ssh (its IP address is printed to the screen):
+6. Remotely connect to the Raspberry-Pi shell via ssh (its IP address is printed to the screen):
 	 ```ssh pi@192.168.1.108``` -> password: "raspbian"
 
 ## Install AnyDesk
