@@ -6,7 +6,7 @@ This script turns a fresh **Linux Mint** computer into a museum kiosk. It instal
 
 ## TL;DR
 
-1. [Download kiosk-base-setup.sh](https://raw.githubusercontent.com/jerusalem-science-museum/.github/refs/heads/main/scripts/kiosk-base-setup.sh) (right-click → "Save Link As")
+1. [Download kiosk-base-setup.sh](kiosk-base-setup.sh) (right-click → "Save Link As")
 2. Open a terminal, navigate to where you saved it, and run:
    ```bash
    chmod +x kiosk-base-setup.sh && ./kiosk-base-setup.sh
