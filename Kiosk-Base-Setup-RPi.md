@@ -6,7 +6,7 @@ There are two variants depending on your needs:
 
 | | GUI Mode | Terminal Mode |
 |---|---|---|
-| **Script** | [`setup_gui_rpi.sh`](setup_gui_rpi.sh) | [`setup_terminal_rpi.sh`](setup_terminal_rpi.sh) |
+| **Script** | [`rpi.sh`](setup_gui_rpi.sh) | [`setup_terminal_rpi.sh`](setup_terminal_rpi.sh) |
 | **Desktop environment** | Yes (Xorg/LXDE) | No (console only) |
 | **Remote access** | AnyDesk (graphical) | Tailscale SSH |
 | **App autostart** | `.desktop` file in `~/.config/autostart/` | tmux session launched from `.bashrc` |
