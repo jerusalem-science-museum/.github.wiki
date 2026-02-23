@@ -4,11 +4,20 @@ This wiki explains how to set up and maintain the kiosk computers that run exhib
 
 ## Setting Up a New Kiosk
 
-Follow these steps in order:
+### Linux Mint (desktop PCs)
+
+For standard kiosk computers running Linux Mint:
 
 1. **[[Installing Mint]]** — Install Linux Mint on the computer
-2. **[[Kiosk Base Setup]]** — Run the base setup script to install common software and configure kiosk behavior
+2. **[[Kiosk Base Setup]]** — Run the base setup script to install common software, AnyDesk, and configure kiosk behavior
 3. **Set up the exhibit** — Clone the exhibit's GitHub repo and run its own `setup.sh`. See [[Various Individual Exhibits]] for details.
+
+### Raspberry Pi
+
+For exhibits running on a Raspberry Pi:
+
+1. Install **Raspberry Pi OS** on the Pi (using [Raspberry Pi Imager](https://www.raspberrypi.com/software/))
+2. **[[Kiosk Base Setup RPi]]** — Copy the appropriate setup script (GUI or terminal variant) into your project repo and run it. The page explains both variants and when to use each.
 
 ## Other Resources
 
