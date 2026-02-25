@@ -1,6 +1,10 @@
 # Jerusalem Science Museum — Kiosk Setup Wiki
 
-This wiki explains how to set up and maintain the kiosk computers that run exhibits at the Jerusalem Science Museum. It is written for the museum's engineering team — no deep software experience required.
+This wiki explains how to set up and maintain the kiosk computers that run exhibits at the Jerusalem Science Museum.
+
+## Developing an Exhibit
+
+Building software for a museum exhibit? See the **[[Exhibit Development Guide]]** — it covers repo setup, naming conventions, the required `setup.sh` and `run.sh` scripts, and how to test your code on a fresh kiosk install.
 
 ## Setting Up a New Kiosk
 
@@ -18,10 +22,6 @@ For exhibits running on a Raspberry Pi:
 
 1. Install **Raspberry Pi OS** on the Pi (using [Raspberry Pi Imager](https://www.raspberrypi.com/software/))
 2. **[[Kiosk Base Setup RPi]]** — Copy the appropriate setup script (GUI or terminal variant) into your project repo and run it. The page explains both variants and when to use each.
-
-## Developing an Exhibit
-
-Building software for a museum exhibit? See the **[[Exhibit Development Guide]]** — it covers repo setup, naming conventions, the required `setup.sh` and `run.sh` scripts, and how to test your code on a fresh kiosk install.
 
 ## Other Resources
 
