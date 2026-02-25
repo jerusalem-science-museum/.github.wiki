@@ -1,5 +1,3 @@
-# Exhibit Development Guide
-
 This page explains how to develop software for an exhibit at the Jerusalem Science Museum. It covers everything from getting a repository to testing your code for installation on the exhibit.
 
 > **Who are you?**
@@ -190,6 +188,5 @@ Before submitting your exhibit, verify:
 
 - [[Kiosk Base Setup]] — Base setup for Linux Mint kiosks
 - [[Kiosk Base Setup RPi]] — Base setup for Raspberry Pi kiosks
-- [[Exhibit Setup Template]] — Template for documenting your exhibit on this wiki
 - [[Contributors and Repositories]] — Who built what, and where the code lives
 
