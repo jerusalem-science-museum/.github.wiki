@@ -1,5 +1,3 @@
-# Installing Linux Mint
-
 This guide walks you through installing Linux Mint Cinnamon on a kiosk computer. This is the first step in setting up a new kiosk.
 
 ## What You Need

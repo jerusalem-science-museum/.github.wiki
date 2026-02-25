@@ -1,5 +1,3 @@
-# Kiosk Base Setup (Raspberry Pi)
-
 This page covers setting up a Raspberry Pi as a museum kiosk. Unlike the [[Kiosk Base Setup]] (which targets Linux Mint desktops), these scripts are designed for **Raspberry Pi OS** and are meant to be **copied into each exhibit's own repository** as the project's `setup.sh`.
 
 > Note: if you need help installing the rpi OS onto your rpi see [this video](https://www.youtube.com/watch?v=CQtliTJ41ZE)

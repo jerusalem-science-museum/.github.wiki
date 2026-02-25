@@ -1,5 +1,3 @@
-# Kiosk Base Setup (Linux Mint)
-
 This script turns a fresh **Linux Mint** computer into a museum kiosk. It installs the software you'll need, sets up remote access (so you can control the computer from your desk), and configures the machine so it never sleeps or shows distracting popups.
 
 > **Using a Raspberry Pi instead?** See [[Kiosk Base Setup RPi]].
