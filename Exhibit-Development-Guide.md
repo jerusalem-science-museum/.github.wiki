@@ -135,9 +135,10 @@ We recommend testing on a virtual machine on your pc for simplicity. Though, if 
 1. Install [VirtualBox](https://www.virtualbox.org/) on your development computer
 2. Create a VM and install Linux Mint — see [[Installing Mint]]
 3. Run the base kiosk setup script — see [[Kiosk Base Setup]]
-4. Clone your exhibit repo and run `./setup.sh`
-5. Reboot the VM
-6. Your exhibit should start automatically
+4. **tip** - save a snapshot now for easily testing from the fresh state.
+5. Clone your exhibit repo and run `./setup.sh`
+6. Reboot the VM
+7. Your exhibit should start automatically
 
 ### For Raspberry Pi exhibits
 
@@ -146,10 +147,11 @@ For faster development iteration, you can use a VM on your computer:
 1. Install [VirtualBox](https://www.virtualbox.org/) on your development computer
 2. Download the [Raspberry Pi Desktop ISO](https://www.raspberrypi.com/software/raspberry-pi-desktop/) (the x86 version for PCs/VMs)
 3. Create a VM and boot from the ISO
-4. Run the base kiosk setup — see [[Kiosk Base Setup RPi]]
-5. Clone your exhibit repo and run `./setup.sh`
-6. Reboot the VM
-7. Your exhibit should start automatically
+4. **tip** - save a snapshot now for easily testing from the fresh state.
+5. Run the base kiosk setup — see [[Kiosk Base Setup RPi]]
+6. Clone your exhibit repo and run `./setup.sh`
+7. Reboot the VM
+8. Your exhibit should start automatically
 
 > **Important:** The VM is useful for development, but you must also test on an actual Raspberry Pi before submitting. Some things (hardware GPIO, camera, serial devices, GPU acceleration) behave differently on real Pi hardware.
 
