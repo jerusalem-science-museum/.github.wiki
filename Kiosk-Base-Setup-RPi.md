@@ -13,6 +13,20 @@ There are two variants depending on your needs:
 | **Boot mode** | Desktop with autologin (raspi-config B4) | Console with autologin (raspi-config B2) |
 | **Best for** | Exhibits that need a GUI (browser, desktop app) | Headless exhibits, VLC via DRM, better performance |
 
+## Which Variant Should I Choose?
+
+**Use the GUI variant if:**
+- Your exhibit runs a browser-based UI or needs a desktop application
+- You need graphical remote access (AnyDesk lets you see and control the screen)
+- Works on all Pi models (Pi 2/3/4/5/400)
+
+**Use the terminal variant if:**
+- Your exhibit is headless or only uses VLC/terminal apps
+- You want better performance (no desktop overhead)
+- You want SSH access from anywhere via Tailscale
+
+> If you run into issues with AnyDesk, [RustDesk](https://rustdesk.com/) is an open-source alternative. However, the museum standard is AnyDesk — talk to the team before switching.
+
 ## Assumptions
 
 - **Raspberry Pi OS** (Bookworm or later) is already installed and the Pi is connected to the internet.
@@ -20,9 +34,8 @@ There are two variants depending on your needs:
 - Your project has a **`run.sh`** at the repo root that defines how the exhibit starts.
 - Your project optionally has a **`requirements.txt`** for Python dependencies.
 - You are running the script **as a regular user with sudo access** (not as root).
-- For the GUI variant: **AnyDesk only supports Pi 2/3/4/400** (not Pi 5). It requires Xorg, which is why the GUI variant boots to a desktop.
+- For the GUI variant: AnyDesk requires **Xorg** (not Wayland), which is why the GUI variant forces X11 and boots to a desktop.
 - For the terminal variant: **Tailscale** provides SSH access from anywhere without port forwarding. It will prompt for browser-based authentication on first run.
-- For **VLC on Pi 3B**: always use `--codec=mmal` or `--codec=v4l2` to enable hardware decoding, otherwise the CPU will struggle with 1080p.
 
 ## How to Use
 
@@ -59,6 +72,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 source .venv/bin/activate
 python3 main.py
 ```
+see [this repo](https://github.com/jerusalem-science-museum/.github/wiki/Kiosk-Base-Setup-RPi) for a concrete example.
 
 ### 4. Clone and Run on the Pi
 
@@ -94,7 +108,7 @@ Installs Python, tmux, and VLC. **Edit this section** to add your project-specif
 
 Installs AnyDesk from the official Debian repo and enables the service. Sets an unattended-access password so you can connect remotely without anyone at the Pi. At the end, prints the **AnyDesk ID** you'll need to connect.
 
-> AnyDesk only works on Pi 2/3/4/400 (ARM). It requires Xorg, which is why this variant boots to a desktop.
+> AnyDesk requires Xorg (not Wayland), which is why the GUI variant forces X11. Works on all Pi models.
 
 ### 3. Python Virtual Environment
 
@@ -127,19 +141,6 @@ Same as GUI — creates a `.venv` and installs from `requirements.txt`.
 - Sets the Pi to boot to console with auto-login (`raspi-config B2`) — no desktop environment, so VLC renders directly via DRM for better performance.
 - Appends a block to `.bashrc` that starts a tmux session running `run.sh` on login.
 - You can SSH in and `tmux attach -t kiosk` to see the running app, or `Ctrl+B` then `D` to detach without stopping it.
-
-## Which Variant Should I Choose?
-
-**Use the GUI variant if:**
-- Your exhibit runs a browser-based UI or needs a desktop application
-- You need graphical remote access (AnyDesk lets you see and control the screen)
-- Pi 5 is not required (AnyDesk doesn't support it)
-
-**Use the terminal variant if:**
-- Your exhibit is headless or only uses VLC/terminal apps
-- You want better performance (no desktop overhead)
-- You want SSH access from anywhere via Tailscale
-- You're using a Pi 5 (no AnyDesk support)
 
 ## Troubleshooting
 

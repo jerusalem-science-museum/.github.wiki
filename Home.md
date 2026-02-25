@@ -19,6 +19,10 @@ For exhibits running on a Raspberry Pi:
 1. Install **Raspberry Pi OS** on the Pi (using [Raspberry Pi Imager](https://www.raspberrypi.com/software/))
 2. **[[Kiosk Base Setup RPi]]** — Copy the appropriate setup script (GUI or terminal variant) into your project repo and run it. The page explains both variants and when to use each.
 
+## Developing an Exhibit
+
+Building software for a museum exhibit? See the **[[Exhibit Development Guide]]** — it covers repo setup, naming conventions, the required `setup.sh` and `run.sh` scripts, and how to test your code on a fresh kiosk install.
+
 ## Other Resources
 
 - **[[Linux Utils and Useful Commands]]** — Terminal commands for maintenance and troubleshooting

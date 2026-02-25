@@ -9,6 +9,9 @@
 **Kiosk Setup — Raspberry Pi**
 - [[Kiosk Base Setup RPi]]
 
+**Development**
+- [[Exhibit Development Guide]]
+
 **Exhibits**
 - [[Various Individual Exhibits]]
 
