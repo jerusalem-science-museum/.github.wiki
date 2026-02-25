@@ -1,6 +1,6 @@
 # Exhibit Development Guide
 
-This page explains how to develop software for an exhibit at the Jerusalem Science Museum. It covers everything from getting a repository to testing your code on a fresh kiosk install. It's written for university students and external contractors — no deep software experience required.
+This page explains how to develop software for an exhibit at the Jerusalem Science Museum. It covers everything from getting a repository to testing your code for installation on the exhibit.
 
 > **Who are you?**
 > - **External contractor** building an exhibit for the museum? Start with [Getting Your Repository](#getting-your-repository) below, then read the rest of the page.
