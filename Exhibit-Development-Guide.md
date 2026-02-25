@@ -42,29 +42,22 @@ If you prefer to develop privately first:
 
 Repository names follow the pattern: **`category-descriptive-name`** (all lowercase, hyphen-separated).
 
-The first word is the **exhibit category** — it groups the repo with the rest of that exhibition's code. Current categories:
+The first word is the **exhibit category** — it groups the repo with the rest of that exhibition's code. e.g.:
 
 | Prefix | Exhibition |
 |--------|-----------|
 | `space` | Eitan Stiva Space Exhibition |
 | `energy` | Energy |
 | `illusions` | Illusions |
-| `leonardo` | Leonardo |
-| `ftc` | Freedom to Create |
-| `ftf` | Freedom to Flow |
-| `edu` | Educational Workshops |
-| `ext` | External Exhibitions |
-| `bear` | Bear Department |
-| `dl` | Discovery Lever |
-| `arad` | Arad |
-| `archive` | Archive |
 
-**Examples:**
+**Repo Name Examples:**
 - `space-what-would-you-take-to-space`
 - `space-rfid-what-to-take`
 - `energy-solar-panel-demo`
 
 The full list is maintained [here](https://github.com/jerusalem-science-museum/.github/blob/main/scripts/exhibit_names.json). If you need a **new category** (e.g. for a new exhibition), ask the museum team lead to add it.
+
+The naming convention also helps your repo to be in its respective category in the [museum's welcome page](https://github.com/jerusalem-science-museum)
 
 ---
 
@@ -108,7 +101,7 @@ Use these as a starting point for your own `setup.sh`:
 
 ### Use Claude to help
 
-Writing bash scripts can be tricky. Use [Claude](https://claude.ai/) (the AI assistant) to help you write your `setup.sh` and `run.sh`. Give it one of the example scripts above plus your project's requirements, and ask it to generate a first draft. It's great at this.
+Writing bash scripts can be tricky. Use [Claude](https://claude.ai/) (the AI assistant) or any other favourite LLM to help you write your `setup.sh` and `run.sh`. Give it one of the example scripts above plus your project's requirements, and ask it to generate a first draft. It's great at this.
 
 ---
 
@@ -134,9 +127,10 @@ Key points:
 
 ---
 
-## Testing on a Fresh Install
+## Testing on a Fresh Install - VERY USEFUL!
 
-**This is the most important step.** Your `setup.sh` must work on a machine that has the base kiosk setup and nothing else. The only way to verify this is to test from scratch.
+Your `setup.sh` must work on a machine that has the base kiosk setup and nothing else. The only way to verify this is to test from scratch.  
+We recommend testing on a virtual machine on your pc for simplicity. Though, if the exhibit connects to external devices/GPIO pins this is less feasible and might not be worth the trouble.
 
 ### For Linux Mint exhibits
 
