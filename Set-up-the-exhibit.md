@@ -5,7 +5,7 @@ Every exhibit repo should have two scripts at its root: **`setup.sh`** (run once
 1. Copy [kiosk-repo-generic-setup.sh](kiosk-repo-generic-setup.sh) into your repo as `setup.sh`
 2. Edit the `Name=` line in the autostart block to match your exhibit
 3. Write a `run.sh` that launches your app ([see examples below](#run.sh))
-4. Make sure you have a `requirements.txt` if your project uses Python
+4. Make sure you have a `requirements.txt` if your project uses Python (otherwise app might not run bc of missing dependencies).
 
 ## setup.sh
 
