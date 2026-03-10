@@ -29,7 +29,7 @@ echo "  ✓ Venv ready at $SCRIPT_DIR/.venv"
 chmod +x "$SCRIPT_DIR/run.sh"
 
 # =========================================================================
-# 4. Autostart: app
+# 3. Autostart: app
 # =========================================================================
 echo ""
 echo "=== Setting up app autostart ==="
