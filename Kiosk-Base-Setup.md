@@ -19,7 +19,6 @@ Read the rest of this page if you need more detail on any step.
 - **Linux Mint Cinnamon** must already be installed on the computer. If it isn't, follow the [[Installing Mint]] guide first.
 - The computer must be **connected to the internet** (Ethernet or Wi-Fi).
 - You need an **AnyDesk password** ready. AnyDesk is a remote desktop app that lets you control this computer from anywhere. Ask your team lead if you don't have a password yet.
-- You must be **logged in to the desktop** on the machine itself (not connected remotely via SSH).
 
 ## How to Run the Script
 
@@ -34,7 +33,7 @@ Right-click anywhere on the desktop and select **"Open Terminal Here"**. You can
 **Option B:** Or download it from the terminal:
 
 ```bash
-wget https://raw.githubusercontent.com/jerusalem-science-museum/.github/refs/heads/main/scripts/kiosk-base-setup.sh
+wget https://raw.githubusercontent.com/wiki/jerusalem-science-museum/.github/kiosk-base-setup.sh
 ```
 
 ### Step 3: Run the Script
@@ -54,70 +53,12 @@ The script will ask you to type the AnyDesk password. **The password won't appea
 
 If you want to skip setting up the password now, just press Enter without typing anything.
 
-## What Each Step Does (and Why)
-
-The script runs 7 steps automatically. Here's what each one does:
-
-### 1. System Packages
-
-Installs basic software the kiosks need:
-
-| Package | What it does |
-|---------|-------------|
-| `python3`, `python3-venv`, `python3-pip` | Many exhibits are written in Python — this installs the Python language |
-| `git` | Downloads exhibit code from GitHub |
-| `unclutter` | Hides the mouse cursor so visitors don't see it on screen |
-| `netcat` | A networking tool some exhibits use for communication |
-| `curl`, `ca-certificates` | For downloading files securely |
-
-> `apt` is Linux's package manager — think of it as an app store you use from the terminal.
-
-### 2. Chromium Browser
-
-Some exhibits run as web pages displayed in Chromium (similar to Google Chrome). The script tries to install it using two different package names because different Mint versions use different names. This is handled automatically.
-
-### 3. Dialout Group (USB/Serial Access)
-
-If your exhibit uses an **Arduino or other microcontroller connected via USB**, the computer needs permission to communicate with it. This step grants that permission by adding your user to the "dialout" group.
-
-> **Important:** This change only takes effect after you reboot the computer.
-
-### 4. AnyDesk (Remote Access)
-
-Installs AnyDesk version 7.1.4 so you can control the kiosk remotely from your desk. At the end of this step, the script shows the **AnyDesk ID** — a number you'll need to connect to this kiosk.
-
-> **Write down the AnyDesk ID!** It is printed to the terminal and not saved anywhere else.
-
-#### If the AnyDesk download link stops working
-
-The script downloads AnyDesk from a hardcoded URL. AnyDesk sometimes deprecates old download links, so this URL may stop working in the future. If that happens:
-
-1. Go to [https://anydesk.com/en/downloads/linux](https://anydesk.com/en/downloads/linux)
-2. Download the `.deb` file for **Ubuntu / Debian (64-bit)**
-3. Install it manually in the terminal:
-   ```bash
-   sudo apt install ./anydesk_*.deb
-   ```
-4. Update the URL in `kiosk-base-setup.sh` so it works for the next person.
-
-### 5. Disable Mint Welcome & Update Manager
-
-Linux Mint shows a welcome screen and update notifications every time you log in. On a kiosk, these popups would cover the exhibit. This step disables them at both the system level and the user level, so they stay disabled even after a Mint system update.
-
-### 6. Disable Sleep and Screen Timeouts
-
-Kiosks run all day long — the screen must never turn off. This step disables all sleep, suspend, and screen-off timers so the display stays on 24/7.
-
-### 7. Hide Mouse Cursor (unclutter)
-
-Sets up `unclutter` to automatically start when the computer boots. After 2 seconds without any mouse movement, the cursor disappears. It reappears the moment someone moves the mouse.
-
 ## After the Script Finishes
 
 The script will print a summary of everything it did. Now:
 
-1. **Write down the AnyDesk ID** that was shown in the output
-2. **Clone the specific exhibit repository** — ask your team lead for the correct repo URL, then run:
+1. **Write down the AnyDesk ID** that was shown in the output. add it (and the password) to the list of anydesk devices in the excel sheet (ask a Museum employee for its location).
+2. **Clone your exhibit repository from github** — 
    ```bash
    git clone <repo-url>
    ```
@@ -158,3 +99,58 @@ The script will print a summary of everything it did. Now:
 - [[Installing Mint]] — How to install the operating system
 - [[Linux Utils and Useful Commands]] — Handy terminal commands for maintenance
 - [[Networking and Remote Access]] — How to connect to kiosks remotely
+
+---
+
+# appendix - What Each Step Does (and Why)
+
+The script runs 7 steps automatically. Here's what each one does:
+
+### 1. System Packages
+
+Installs basic software the kiosks need:
+
+| Package | What it does |
+|---------|-------------|
+| `python3`, `python3-venv`, `python3-pip` | Many exhibits are written in Python — this installs the Python language |
+| `git` | Downloads exhibit code from GitHub |
+| `unclutter` | Hides the mouse cursor so visitors don't see it on screen |
+
+### 2. Chromium Browser
+
+Some exhibits run as web pages displayed in Chromium (similar to Google Chrome). The script tries to install it using two different package names because different Mint versions use different names. This is handled automatically.
+
+### 3. Dialout Group (USB/Serial Access)
+
+If your exhibit uses an **Arduino or other microcontroller connected via USB**, the computer needs permission to communicate with it. This step grants that permission by adding your user to the "dialout" group.
+
+> **Important:** This change only takes effect after you reboot the computer.
+
+### 4. AnyDesk (Remote Access)
+
+Installs AnyDesk version 7.1.4 so you can control the kiosk remotely from your desk. At the end of this step, the script shows the **AnyDesk ID** — a number you'll need to connect to this kiosk.
+
+
+#### If the AnyDesk download link stops working
+
+The script downloads AnyDesk from a hardcoded URL. AnyDesk sometimes deprecates old download links, so this URL may stop working in the future. If that happens:
+
+1. Go to [https://anydesk.com/en/downloads/linux](https://anydesk.com/en/downloads/linux)
+2. Download the `.deb` file for **Ubuntu / Debian (64-bit)**
+3. Install it manually in the terminal:
+   ```bash
+   sudo apt install ./anydesk_*.deb
+   ```
+4. Update the URL in `kiosk-base-setup.sh` so it works for the next person.
+
+### 5. Disable Mint Welcome & Update Manager
+
+Linux Mint shows a welcome screen and update notifications every time you log in. On a kiosk, these popups would cover the exhibit. This step disables them at both the system level and the user level, so they stay disabled even after a Mint system update.
+
+### 6. Disable Sleep and Screen Timeouts
+
+Kiosks run all day long — the screen must never turn off. This step disables all sleep, suspend, and screen-off timers so the display stays on 24/7.
+
+### 7. Hide Mouse Cursor (unclutter)
+
+Usually, we don't want to see the mouse pointer on the exhibit. This step sets up `unclutter` to automatically start when the computer boots. After 2 seconds without any mouse movement, the pointer disappears. It reappears the moment someone moves the mouse.

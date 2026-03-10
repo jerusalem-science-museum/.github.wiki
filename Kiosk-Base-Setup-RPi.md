@@ -18,7 +18,6 @@ There are two variants depending on your needs:
 **Use the GUI variant if:**
 - Your exhibit runs a browser-based UI or needs a desktop application
 - You need graphical remote access (AnyDesk lets you see and control the screen)
-- Works on all Pi models (Pi 2/3/4/5/400)
 
 **Use the terminal variant if:**
 - Your exhibit is headless or only uses VLC/terminal apps

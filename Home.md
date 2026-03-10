@@ -1,10 +1,12 @@
 # Jerusalem Science Museum — Kiosk Setup Wiki
 
-This wiki explains how to set up and maintain the kiosk computers that run exhibits at the Jerusalem Science Museum.
+A kiosk computer is one that runs an application (i.e. the exhibition app) without letting the user access the main computer.
+
+This wiki explains how to set up and maintain the kiosk computers that run exhibits at the Jerusalem Science Museum.  
 
 ## Developing an Exhibit
 
-Building software for a museum exhibit? See the **[[Exhibit Development Guide]]** — it covers repo setup, naming conventions, the required `setup.sh` and `run.sh` scripts, and how to test your code on a fresh kiosk install.
+Building software for a museum exhibit? See the **[[Exhibit Development Guide]]** — it covers repo setup, naming conventions & requirements, and how to test your code in a sandbox before deployment to an exhibit.
 
 ## Setting Up a New Kiosk
 
@@ -14,7 +16,7 @@ For standard kiosk computers running Linux Mint:
 
 1. **[[Installing Mint]]** — Install Linux Mint on the computer
 2. **[[Kiosk Base Setup]]** — Run the base setup script to install common software and configure kiosk behavior
-3. **Set up the exhibit** — Clone the exhibit's GitHub repo and run its own `setup.sh`. 
+3. **[[Set up the exhibit]]** — Clone the exhibit's GitHub repo and run its own `setup.sh`. 
 
 ### Raspberry Pi
 
