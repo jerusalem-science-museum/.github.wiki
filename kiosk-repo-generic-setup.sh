@@ -13,7 +13,11 @@ echo ""
 # =========================================================================
 echo ""
 echo "=== Setting up Python environment ==="
-python3 -m venv "$SCRIPT_DIR/.venv"
+if [ ! -d "$SCRIPT_DIR/.venv" ]; then
+    python3 -m venv "$SCRIPT_DIR/.venv"
+else
+    echo "  ✓ Existing .venv found — skipping creation"
+fi
 
 if [ -f "$SCRIPT_DIR/requirements.txt" ]; then
     "$SCRIPT_DIR/.venv/bin/pip" install -r "$SCRIPT_DIR/requirements.txt"
