@@ -58,9 +58,15 @@ sleep 3
 ANYDESK_ID=$(anydesk --get-id 2>/dev/null || echo "(not available yet)")
 echo "AnyDesk ID: $ANYDESK_ID"
 
+ANYDESK_PASSWORD_STATUS="skipped"
 if [[ -n "$ANYDESK_PASSWORD" ]]; then
-  echo "$ANYDESK_PASSWORD" | sudo anydesk --set-password
-  echo "AnyDesk password set."
+  if echo "$ANYDESK_PASSWORD" | sudo anydesk --set-password; then
+    echo "AnyDesk password set."
+    ANYDESK_PASSWORD_STATUS="set"
+  else
+    echo "password setting failed (possibly pwd is too weak)"
+    ANYDESK_PASSWORD_STATUS="failed (possibly pwd too weak)"
+  fi
 else
   echo "Skipping AnyDesk password setup."
 fi
@@ -135,7 +141,7 @@ echo "What was done:"
 echo "  [Packages]     Installed python3-venv, git, unclutter, curl, ca-certificates, netcat"
 echo "  [Chromium]     Installed (will be used in kiosk mode)"
 echo "  [Dialout]      Added $USER to dialout group (for serial/USB — takes effect after reboot)"
-echo "  [AnyDesk]      Installed — ID: $ANYDESK_ID"
+echo "  [AnyDesk]      Installed — ID: $ANYDESK_ID — password: $ANYDESK_PASSWORD_STATUS"
 echo "  [Updates]      Disabled Mint Welcome and Update Manager autostart"
 echo "  [Power]        Disabled all sleep/suspend/screen-off timeouts"
 echo "  [Cursor]       Will hide after 2 seconds of inactivity (unclutter)"
