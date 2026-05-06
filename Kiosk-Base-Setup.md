@@ -10,7 +10,8 @@ This script turns a fresh **Linux Mint** computer into a museum kiosk. It instal
    chmod +x kiosk-base-setup.sh && ./kiosk-base-setup.sh
    ```
 3. Enter the AnyDesk password when prompted, write down the AnyDesk ID at the end
-4. Clone your exhibit repo, run its `setup.sh`, then `sudo reboot`
+4. Open BIOS and make sure you have autoboot when power returns (location of option dependent on specific pc).
+5. Clone your exhibit repo, run its `setup.sh`, then `sudo reboot`
 
 Read the rest of this page if you need more detail on any step.
 
@@ -58,16 +59,18 @@ If you want to skip setting up the password now, just press Enter without typing
 The script will print a summary of everything it did. Now:
 
 1. **Write down the AnyDesk ID** that was shown in the output. add it (and the password) to the list of anydesk devices in the excel sheet (ask a Museum employee for its location).
-2. **Clone your exhibit repository from github** — 
+2. **Enable autoboot on powerup** -  
+Reboot and open BIOS, go to the option that autoboots when power returns to the pc (location of setting depends on your specific pc, google it).
+3. **Clone your exhibit repository from github** — 
    ```bash
    git clone <repo-url>
    ```
-3. **Run the exhibit's own setup script** from inside the cloned folder:
+4. **Run the exhibit's own setup script** from inside the cloned folder:
    ```bash
    cd <repo-folder>
    ./setup.sh
    ```
-4. **Reboot the computer:**
+5. **Reboot the computer:**
    ```bash
    sudo reboot
    ```
