@@ -138,19 +138,6 @@ Exec=lxterminal -e '$REPO_DIR/run.sh'
 X-GNOME-Autostart-enabled=true
 EOF
 
-
-# Drop a .desktop entry to launch run.sh when the desktop session starts
-UNCLUTTER_FILE="$AUTOSTART_DIR/unclutter.desktop"
-cat > "$UNCLUTTER_FILE" << EOF
-[Desktop Entry]
-Type=Application
-Name=Unclutter
-Comment=Hide mouse after 2 seconds
-Exec=unclutter -idle 2 -root
-Terminal=false
-EOF
-
-
 echo "  ✓ Autostart entry created at $AUTOSTART_FILE"
 
 # Ensure run.sh is executable
