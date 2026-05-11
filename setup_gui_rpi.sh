@@ -55,7 +55,7 @@ sudo apt-get install -y \
     python3-venv \
     python3-pip \
     tmux \
-    vlc
+    unclutter
     # Add any other apt packages your project needs, e.g.:
     # libgpiod2
     # i2c-tools
@@ -137,6 +137,19 @@ Name=Kiosk App
 Exec=lxterminal -e '$REPO_DIR/run.sh'
 X-GNOME-Autostart-enabled=true
 EOF
+
+
+# Drop a .desktop entry to launch run.sh when the desktop session starts
+UNCLUTTER_FILE="$AUTOSTART_DIR/unclutter.desktop"
+cat > "$UNCLUTTER_FILE" << EOF
+[Desktop Entry]
+Type=Application
+Name=Unclutter
+Comment=Hide mouse after 2 seconds
+Exec=unclutter -idle 2 -root
+Terminal=false
+EOF
+
 
 echo "  ✓ Autostart entry created at $AUTOSTART_FILE"
 
