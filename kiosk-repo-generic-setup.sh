@@ -43,7 +43,7 @@ cat > ~/.config/autostart/app.desktop << EOF
 [Desktop Entry]
 Type=Application
 Name=My Exhibition App
-Exec=bash $SCRIPT_DIR/run.sh
+Exec=bash '$SCRIPT_DIR/run.sh'
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
