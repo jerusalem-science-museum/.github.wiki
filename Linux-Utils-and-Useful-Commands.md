@@ -2,6 +2,10 @@
 
 # Linux Mint
 
+# Extract logs of critical temperatures
+```bash
+journalctl -g "thermal|throttled|overheat|critical temperature"
+```
 ## Install AnyDesk
 
 The [[Kiosk Base Setup]] script handles AnyDesk installation automatically. If you need to install it manually (e.g. on a machine that didn't go through the base setup):
