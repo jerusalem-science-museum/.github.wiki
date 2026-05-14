@@ -110,7 +110,7 @@ if ! grep -qF "$MARKER" "$BASHRC"; then
 
 $MARKER
 if [ -z "\$TMUX" ]; then
-    tmux new-session -A -s kiosk "$REPO_DIR/run.sh"
+    tmux new-session -A -s kiosk "$REPO_DIR/run.sh; exec bash"
 fi
 # <<< kiosk autostart <<<
 EOF
