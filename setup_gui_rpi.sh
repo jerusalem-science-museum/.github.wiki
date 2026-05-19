@@ -124,6 +124,9 @@ echo "  ✓ Display server set to X11"
 # Required so the .desktop autostart entry below actually fires on boot.
 sudo raspi-config nonint do_boot_behaviour B4
 
+# remove screen blanking so the screen never goes off.
+sudo raspi-config nonint do_blanking 1
+
 # Create autostart directory if it doesn't exist
 AUTOSTART_DIR="$HOME_DIR/.config/autostart"
 mkdir -p "$AUTOSTART_DIR"

@@ -94,6 +94,9 @@ echo "[4/4] Configuring console auto-login and app autostart..."
 # No desktop environment — VLC renders directly via DRM for best performance.
 sudo raspi-config nonint do_boot_behaviour B2
 
+# remove screen blanking, possible irrelevant in console mode but still why not.
+sudo raspi-config nonint do_blanking 1
+
 # Ensure run.sh is executable
 if [ -f "$REPO_DIR/run.sh" ]; then
     chmod +x "$REPO_DIR/run.sh"
