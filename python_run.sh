@@ -12,13 +12,7 @@ echo "=================================================="
 echo " Starting JSM Exhibit: Energy - Air Pressure "
 echo "=================================================="
 
-# 1. Display & Screen Configuration (Museum Floor Standards)
-export DISPLAY=:0
-xset s off      # Disable screen saver timeout
-xset -dpms      # Disable Display Power Management Signaling
-xset s noblank  # Prevent screen from short-term blanking
-
-# 2. Python Virtual Environment (.venv) Activation
+# 1. Python Virtual Environment (.venv) Activation
 # Standard JSM Kiosk configuration uses hidden .venv
 if [ -d ".venv" ]; then
     echo "[INFO] Activating virtual environment (.venv)..."
@@ -27,7 +21,7 @@ else
     echo "[WARNING] '.venv' directory not found. Proceeding with system Python."
 fi
 
-# 3. Permanent Execution & Crash Recovery Loop
+# 2. Permanent Execution & Crash Recovery Loop
 while true; do
     echo "[LAUNCH] Launching main.py..."
     python3 main.py
