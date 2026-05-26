@@ -10,13 +10,7 @@ This script turns a fresh **Linux Mint** computer into a museum kiosk. It instal
    chmod +x kiosk-base-setup.sh && ./kiosk-base-setup.sh
    ```
 3. Enter the AnyDesk password when prompted, write down the AnyDesk ID at the end
-4. Open BIOS and make sure you have autoboot when power returns (location of option dependent on specific pc).
-
- ---------------------------gmktek -------------------------------------------- blackview    ------------------------ lenovo
-
-<img width="384" height="288" alt="gmteksmall" src="imgs/gmktek.jpg" />
-<img width="384" height="288" alt="blackviewsmall" src="imgs/blackview.jpg" />
-<img width="384" height="287" alt="lenovo" src="imgs/lenovonuc.png" />
+4. Open BIOS and make sure you have autoboot when power returns (location of option dependent on specific pc). see for example [gmktek](imgs/gmktek.jpg), [blackview](imgs/blackview.jpg) and [lenovo](imgs/lenovonuc.png) nucs.
 
 5. Clone your exhibit repo, run its `setup.sh`, then `reboot`. (example [setup.sh](python_setup.sh) and example [run.sh](python_run.sh) for simple python apps)
 
