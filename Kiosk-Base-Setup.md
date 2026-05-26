@@ -12,7 +12,7 @@ This script turns a fresh **Linux Mint** computer into a museum kiosk. It instal
 3. Enter the AnyDesk password when prompted, write down the AnyDesk ID at the end
 4. Open BIOS and make sure you have autoboot when power returns (location of option dependent on specific pc).
 
- ---------------------------gmtek -------------------------------------------- blackview    
+ ---------------------------gmktek -------------------------------------------- blackview    
 
 <img width="384" height="288" alt="gmteksmall" src="https://github.com/user-attachments/assets/078e4b27-d247-4fd4-a5ce-de3118481720" />
 <img width="384" height="288" alt="blackviewsmall" src="https://github.com/user-attachments/assets/c6e3ed60-9a66-454d-81f0-757c9003eed9" />
