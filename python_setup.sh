@@ -47,6 +47,7 @@ Exec=bash -c '"$SCRIPT_DIR/run.sh"; read'
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5
 EOF
 
 # =========================================================================
