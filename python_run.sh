@@ -21,7 +21,14 @@ else
     echo "[WARNING] '.venv' directory not found. Proceeding with system Python."
 fi
 
-# 2. Permanent Execution & Crash Recovery Loop
+
+# 2. Prevent screen from sleeping/blanking
+xset s off          # disable screensaver
+xset -dpms          # disable Display Power Management (monitor sleep)
+xset s noblank      # disable screen blanking
+
+
+# 3. Permanent Execution & Crash Recovery Loop
 while true; do
     echo "[LAUNCH] Launching main.py..."
     python3 main.py
