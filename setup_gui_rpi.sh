@@ -127,6 +127,19 @@ sudo raspi-config nonint do_boot_behaviour B4
 # remove screen blanking so the screen never goes off.
 sudo raspi-config nonint do_blanking 1
 
+# Suppress on-screen warnings/notifications (e.g. low-voltage / under-voltage).
+# 1) Firmware: hide the warning overlay (config.txt is in /boot/firmware on Bookworm).
+BOOT_CONFIG="/boot/firmware/config.txt"
+[ -f "$BOOT_CONFIG" ] || BOOT_CONFIG="/boot/config.txt"
+if ! grep -q '^avoid_warnings=' "$BOOT_CONFIG"; then
+    echo "avoid_warnings=1" | sudo tee -a "$BOOT_CONFIG" > /dev/null
+else
+    sudo sed -i 's/^avoid_warnings=.*/avoid_warnings=1/' "$BOOT_CONFIG"
+fi
+# 2) Desktop: remove the panel plugin that pops up the under-voltage notification.
+sudo apt-get remove -y lxplug-ospd 2>/dev/null || true
+echo "  ✓ On-screen warnings/notifications disabled"
+
 # Create autostart directory if it doesn't exist
 AUTOSTART_DIR="$HOME_DIR/.config/autostart"
 mkdir -p "$AUTOSTART_DIR"
@@ -138,7 +151,7 @@ cat > "$AUTOSTART_FILE" << EOF
 Type=Application
 Name=Kiosk App
 Exec=lxterminal -e bash -c '"$REPO_DIR/run.sh"; read'
-X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-enabled=tru
 EOF
 
 echo "  ✓ Autostart entry created at $AUTOSTART_FILE"
@@ -166,3 +179,4 @@ echo "   2. Make sure VLC uses hardware decoding in run.sh for smooth 1080p:"
 echo "      cvlc --codec=mmal <your_file>"
 echo "   3. Reboot to apply autologin + autostart: sudo reboot"
 echo "============================================="
+e
