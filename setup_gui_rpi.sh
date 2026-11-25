@@ -138,6 +138,16 @@ else
 fi
 # 2) Desktop: remove the panel plugin that pops up the under-voltage notification.
 sudo apt-get remove -y lxplug-ospd 2>/dev/null || true
+# 3) Popups: override the notification service so no daemon ever shows them.
+#    (User-level D-Bus services take priority over the system one.)
+DBUS_SVC_DIR="$HOME_DIR/.local/share/dbus-1/services"
+mkdir -p "$DBUS_SVC_DIR"
+cat > "$DBUS_SVC_DIR/org.freedesktop.Notifications.service" << EOF
+[D-BUS Service]
+Name=org.freedesktop.Notifications
+Exec=/bin/false
+EOF
+pkill -f notification-daemon || true
 echo "  ✓ On-screen warnings/notifications disabled"
 
 # Create autostart directory if it doesn't exist

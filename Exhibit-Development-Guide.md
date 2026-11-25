@@ -188,6 +188,7 @@ Before submitting your exhibit, verify:
 
 ## See Also
 
+- [[RFID Lessons Learned]] — Read before building an exhibit with an RFID reader
 - [[Kiosk Base Setup]] — Base setup for Linux Mint kiosks
 - [[Kiosk Base Setup RPi]] — Base setup for Raspberry Pi kiosks
 - [[Contributors and Repositories]] — Who built what, and where the code lives
